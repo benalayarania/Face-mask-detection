@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Face Mask Detection · YOLOv8 dashboard · Rania Ben Alaya</title>
+<meta name="description" content="Try a YOLOv8 face mask detector live in your browser and explore how it performs on photos it has never seen.">
+<meta property="og:title" content="Face Mask Detection · YOLOv8 dashboard">
+<meta property="og:description" content="A YOLOv8 face mask detector running live in the browser, with an interactive look at its accuracy.">
+<meta property="og:image" content="https://benalayarania.github.io/realtime-object-detection/screenshots/dashboard-card.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c2185b'/%3E%3Cpath d='M7 12V7h5M20 7h5v5M25 20v5h-5M12 25H7v-5' fill='none' stroke='white' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='4' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.wasm.min.js" defer></script>
+<script src="detector.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="site">
+  <header>
+    <div class="topbar">
+      <span class="badge">Computer vision project</span>
+      <nav aria-label="Links"><a href="https://benalayarania.github.io/Portfolio-Minimal/">Portfolio</a><a href="https://github.com/benalayarania/realtime-object-detection">Code on GitHub</a></nav>
+    </div>
+    <h1>Face mask detection</h1>
+    <p class="lede" id="lede">A YOLOv8 model that finds faces and checks whether each one is wearing a mask.</p>
+    <div class="stack"><span>Python</span><span>YOLOv8</span><span>PyTorch</span><span>OpenCV</span><span>ONNX Runtime Web</span><span>D3.js</span></div>
+  </header>
+
+  <main>
+    <section aria-labelledby="tryT">
+      <h2 id="tryT">Try the model</h2>
+      <div class="demo">
+        <div class="card stage">
+          <canvas id="view" width="400" height="225" role="img" aria-label="Photo with detected faces outlined"></canvas>
+          <div class="status" id="status" role="status">Loading…</div>
+        </div>
+        <div class="card">
+          <h3>Pick a photo</h3>
+          <div class="thumbs" id="thumbs"></div>
+          <div class="actions">
+            <label class="btn">Use your own photo<input type="file" id="file" accept="image/*"></label>
+            <button class="btn" type="button" id="cam">Start webcam</button>
+          </div>
+          <p class="muted">Everything runs in your browser. Your photo or webcam video is never uploaded.</p>
+          <div class="range"><label for="thr1">Confidence threshold <span data-thr></span></label><input type="range" id="thr1" min="0.05" max="0.9" step="0.05"></div>
+          <div id="counts"></div>
+          <p class="muted" id="speed"></p>
+        </div>
+      </div>
+      <p class="muted">The four photos come from the test set, so the model did not see them in training.</p>
+    </section>
+
+    <section aria-labelledby="perfT">
+      <h2 id="perfT">How accurate it is</h2>
+      <div class="card">
+        <div class="controls">
+          <div class="range"><label for="split">Photos</label><select id="split"><option value="test">Test set</option><option value="val">Validation set</option></select></div>
+          <div class="range"><label for="thr2">Confidence threshold <span data-thr></span></label><input type="range" id="thr2" min="0.05" max="0.9" step="0.05"></div>
+        </div>
+        <p class="muted" id="splitNote"></p>
+      </div>
+      <div class="tiles" id="kpis"></div>
+      <div class="grid2">
+        <div class="card"><h3>What each face was labelled as</h3><p class="muted">Rows are the truth, columns are the model's answer. Green is correct.</p><div class="scroll" id="cm"></div></div>
+        <div class="card"><h3>Choosing a threshold</h3><p class="muted">A higher threshold gives fewer false detections but misses more faces.</p><div class="legend" id="lineLegend"></div><div class="chart" id="line"></div></div>
+        <div class="card"><h3>Faces found, by class</h3><p class="muted">Share of real faces found with the right label at this threshold.</p><div class="chart" id="recall"></div></div>
+        <div class="card"><h3>Why the rare class is hard</h3><p class="muted">Labelled faces in the whole dataset. The model has few examples of badly worn masks to learn from.</p><div class="chart" id="data"></div></div>
+      </div>
+      <div class="card"><h3>All thresholds</h3><div class="scroll" id="table"></div></div>
+      <details class="card">
+        <summary>About the data and the method</summary>
+        <p><b>Data.</b> <a href="https://www.kaggle.com/datasets/andrewmvd/face-mask-detection">Face Mask Detection</a> from Kaggle (public domain): 853 photos, split at random into 684 for training, 127 for validation and 42 for testing.</p>
+        <p><b>Model.</b> YOLOv8n, pretrained on COCO and fine-tuned for up to 60 epochs on a Colab T4 GPU. The browser version is the same model exported to ONNX; at the default threshold it finds the same number of faces as the original on all 42 test photos.</p>
+        <p><b>Counting.</b> A detection is correct when its label is right and its box overlaps the real face by at least 50% (IoU). The precision and recall above pool all faces together, so they mostly reflect the common “with mask” class.</p>
+        <p id="official"></p>
+        <p><b>Limits.</b> The test set is small, with only 4 badly worn masks, so results for that class are a rough indication. This is a demonstration, not a safety or medical device.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="foot"><span>Built by Rania Ben Alaya · Data: Face Mask Detection, via Kaggle</span><a href="https://github.com/benalayarania/realtime-object-detection">Source code and method</a></footer>
+</div>
+</body>
+</html>
