@@ -1,10 +1,10 @@
-# Real-Time Object Detection with YOLOv8 + OpenCV Dashboard
+# Face Mask Detection with YOLOv8 + OpenCV Dashboard
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/benalayarania/realtime-object-detection/blob/main/notebooks/train_colab.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/benalayarania/Face-mask-detection/blob/main/notebooks/train_colab.ipynb)
 
-**Live web dashboard:** https://benalayarania.github.io/realtime-object-detection/ (try the model in your browser on a photo or your webcam)
+**Live web dashboard:** https://benalayarania.github.io/Face-mask-detection/ (try the model in your browser on a photo or your webcam)
 
-[![Web dashboard](docs/screenshots/dashboard-card.png)](https://benalayarania.github.io/realtime-object-detection/)
+[![Web dashboard](docs/screenshots/dashboard-card.png)](https://benalayarania.github.io/Face-mask-detection/)
 
 An end-to-end machine learning project:
 
@@ -60,8 +60,8 @@ Classes: `with_mask`, `without_mask`, `mask_weared_incorrect`
 ## 2. Run the dashboard locally
 
 ```bash
-git clone https://github.com/benalayarania/realtime-object-detection.git
-cd realtime-object-detection
+git clone https://github.com/benalayarania/Face-mask-detection.git
+cd Face-mask-detection
 python -m venv .venv
 .venv\Scripts\activate          # Windows  (Linux/macOS: source .venv/bin/activate)
 pip install -r requirements.txt

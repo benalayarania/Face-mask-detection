@@ -1,5 +1,5 @@
 """
-Real-time object detection dashboard built with OpenCV + Ultralytics YOLO.
+Real-time face mask detection dashboard built with OpenCV + Ultralytics YOLO.
 
 Left  : live video with bounding boxes
 Right : dashboard panel (FPS, latency, per-class counts, FPS history, controls)
@@ -23,7 +23,7 @@ import numpy as np
 from ultralytics import YOLO
 
 ROOT = Path(__file__).resolve().parents[1]
-WIN = "Real-Time Object Detection Dashboard"
+WIN = "Face Mask Detection Dashboard"
 PANEL_W = 340
 BG = (32, 28, 24)
 FG = (235, 235, 235)
