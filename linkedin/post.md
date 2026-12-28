@@ -1,4 +1,6 @@
-😷 I updated my face mask detection project, and it now has a live web dashboard.
+😷 I updated my face mask detection project, now has a live web dashboard.
+
+🦠 I created this project when I saw COVID-19 coming back. I wanted to use computer vision to help check that masks are worn correctly.
 
 The model finds each face in a photo or webcam video and puts it in one of three groups: with mask, without mask, or mask worn incorrectly.
 
